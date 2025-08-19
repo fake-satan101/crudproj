@@ -1,0 +1,12 @@
+
+{% extends "base.html" %}
+{% block bodyblock %}
+    <div class="container mt-5">
+        
+        <h1>Hi there!</h1>
+        <p>Welcome to the CRUD application.</p>
+        
+        <a href="{% url 'crudapp:employee_list' %}" class="btn btn-primary">Go to Employee List</a>
+        <a href="{% url 'crudapp:organization_list' %}" class="btn btn-Primary">Go to Organization List</a>
+    </div>
+{% endblock %}

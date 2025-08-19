@@ -1,0 +1,12 @@
+{%extends "base.html"%}
+{%block bodyblock%}
+
+<div class="container mt-5">
+    <h1>Confirm Delete</h1>
+    Do you really want to delete this Organisation: <strong>{{ organization.name }}</strong>?
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Confirm Delete</button>
+        <a href="{% url 'crudapp:organization_detail' organization.id %}" class="btn btn-secondary">Cancel</a>
+    </form>
+{%endblock%}

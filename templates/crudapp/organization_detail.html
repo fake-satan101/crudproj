@@ -1,0 +1,31 @@
+{%extends "base.html"%}
+{%block bodyblock%}
+<div class="container mt-5">
+    <h1>
+        Organization Detail</h1><br>
+<h2>Name: {{organization.name}}<br>
+Adress: {{organization.address}}<br>
+Phone: {{organization.phone_number}}<br>
+<button class="btn btn-primary"><a href="{% url 'crudapp:update_organization' organization.id%}" style="color: white;">Update</a></button>
+<button class="btn btn-danger"><a href="{% url 'crudapp:delete_organization' organization.id%}" style="color: white;">Delete</a></button>
+<button class="btn btn-secondary"><a href="{% url 'crudapp:organization_list' %}" style="color: white;">Back</a></button>
+</h2>
+<p>Employees in this organization:</p>
+    {% if organization.employees.all %}
+    <ul>
+        {% for employee in organization.employees.all %}
+        
+        <li><a href="{% url 'crudapp:employee_detail' employee.id %}">{{ employee.first_name }} {{ employee.last_name }}</a></li>
+        {% endfor %}
+    </ul>
+    <button class="btn btn-primary"><a href="{% url 'crudapp:create_employee' %}" style="color: white;">Add Employee</a></button>
+
+    
+    {% else %}
+    <p>No employees found in this organization. Click on Add Employee to Add employees!</p>
+    {% endif %}
+
+</div>
+    
+{%endblock%}
+    

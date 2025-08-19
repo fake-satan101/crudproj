@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block bodyblock %}
+    {% if organizations %}
+    <div class="container mt-5">
+    <h1>
+        Organizations List
+    </h1>
+    
+    <ol>
+        <h2>
+    {% for org in organizations %}
+    
+    
+    
+    <li><a href={{org.id}}>{{org.name}}</a></li>
+    
+    
+    
+    {% endfor %}
+    </h2>
+    </ol>
+    <a href="{% url 'crudapp:create_organization' %}" class="btn btn-primary">Create Organization</a>
+
+    {% else %}
+    <h1>No Organizations Found</h1>
+    <p>There are currently no organisations in the system.</p>
+    
+    {% endif %}
+    <a href="{% url 'crudapp:home' %}" class="btn btn-secondary">Go to Home</a>
+    
+    </div>
+{%endblock%}

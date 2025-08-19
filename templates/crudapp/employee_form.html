@@ -1,0 +1,24 @@
+{% extends "base.html" %}  
+{% block bodyblock %}
+    <div class="container mt-5">
+        {% if not  form.instance.pk %}
+        <h1>Create Employee</h1>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn btn-primary">Submit</button>
+            <a href="{% url 'crudapp:employee_list' %}" class="btn btn-secondary">Employee list</a>
+            
+        </form>
+        {% else %}
+        <h1>Update Form</h1>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn btn-primary">Submit</button>
+            <a href="{% url 'crudapp:employee_detail' employee.id %}" class="btn btn-secondary">Cancel</a>
+        </form>
+        {%endif%}
+    </div>
+{% endblock %}
+

@@ -1,0 +1,31 @@
+{% extends "base.html" %}  
+{% block bodyblock %}
+    <div class="container mt-5">
+        {%if not form.instance.pk%}
+        <h1>Create Organization</h1>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn btn-primary">Submit</button>
+            
+            <a href="{% url 'crudapp:organization_list' %}" class="btn btn-secondary">Back</a>
+        </form>
+        {% else %}
+        <h1>Update Organisation</h1>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn btn-primary">Submit</button>
+            <a href="{% url 'crudapp:organization_detail' organization.id %}" class="btn btn-secondary">Cancel</a>
+            <a href="{% url 'crudapp:organization_list' %}" class="btn btn-secondary">Back</a>
+        </form>
+        {% endif %}
+        
+        {% if form.errors %}
+            <div class="alert alert-danger">
+                <strong>Error!</strong> Please correct the errors below.
+            </div>
+        {% endif %}
+        
+    </div>
+{% endblock %}

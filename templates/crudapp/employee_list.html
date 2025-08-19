@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block bodyblock %}
+    {% if employees %}
+    <div class="container mt-5">
+    <h1>
+    Employee List</h1>
+    <h2>
+    <ol>
+    {% for employee in employees %}
+    
+    
+    
+    <li><a href={{employee.id}}>{{employee.first_name}} {{employee.last_name}}({{employee.organization.name}})</a></li>
+    
+    
+    
+    {% endfor %}
+    </ol>
+    </h2>
+    <a href="{% url 'crudapp:organization_list' %}" class="btn btn-secondary">Back to organization list</a>
+    
+    {% else %}
+    <h1>No Employees Found</h1>
+    <p>There are currently no employees in the system.</p>
+    </div>
+    {% endif %}
+{%endblock%}

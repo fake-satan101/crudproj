@@ -1,0 +1,17 @@
+{%extends "base.html"%}
+{%block bodyblock%}
+    <div class="container mt-5">
+        <h1>Employee Detail</h1>
+        <p><strong>First Name:</strong> {{ employee.first_name }}</p>
+        <p><strong>Last Name:</strong> {{ employee.last_name }}</p>
+        <p><strong>Email:</strong> {{ employee.email }}</p>
+        <p><strong>Phone:</strong> {{ employee.phone_number}}</p>
+        <p><strong>DOB:</strong> {{ employee.date_of_birth }}</p>
+        <p><strong>DOJ:</strong> {{ employee.date_of_joining }}</p>
+        <p><strong>Organization:</strong> {{ employee.organization.name }}</p>
+        
+        <a href="{% url 'crudapp:employee_update' employee.id %}" class="btn btn-primary">Edit</a>
+        <a href="{% url 'crudapp:employee_delete' employee.id %}" class="btn btn-danger">Delete</a>
+        <a href="{% url 'crudapp:organization_detail' employee.organization.id%}" class="btn btn-secondary">Back to organisation</a>
+   
+{%endblock%}
